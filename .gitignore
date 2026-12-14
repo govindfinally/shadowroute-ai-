@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Go & Local Toolchain Cache
+.tools/
+bin/
+dist/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Logs, Keys & Runtime State
+configs/keys/
+*.key.json
+logs/*.log
+logs/*.jsonl
+.env
+docs/.doc_sync_state.json
+
+# Models & Checkpoints (keep weights out of git)
+models/weights/
+models/checkpoints/
+*.gguf
+*.safetensors
+*.pt
+*.pth

@@ -1,0 +1,52 @@
+{
+  "project": {
+    "name": "network-routing-agent",
+    "environment": "development",
+    "version": "0.1.0"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json",
+    "console_output": true,
+    "log_dir": "logs",
+    "system_log_file": "system.jsonl",
+    "audit_log_file": "audit.jsonl",
+    "max_bytes": 10485760,
+    "backup_count": 5
+  },
+  "network_scope": {
+    "authorized_cidrs": [
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16"
+    ],
+    "protected_ports": [22, 51820],
+    "restricted_ports": [25, 137, 138, 139, 445],
+    "default_command_timeout_sec": 15
+  },
+  "runtime": {
+    "python_service_name": "py-agent",
+    "go_service_name": "go-netcore",
+    "plugins_dir": "plugins",
+    "kali_container_name": "nra-kali-sandbox",
+    "require_human_approval_for_mutations": true
+  },
+  "models": {
+    "device": "auto",
+    "checkpoints_dir": "models/checkpoints",
+    "network_pattern": {
+      "window_size": 6,
+      "hidden_dim": 64,
+      "latent_dim": 16,
+      "dropout": 0.15,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 35,
+      "recon_loss_weight": 0.4,
+      "cls_loss_weight": 0.6,
+      "anomaly_z_threshold": 3.0
+    }
+  }
+}

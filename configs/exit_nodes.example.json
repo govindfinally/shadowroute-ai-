@@ -1,0 +1,32 @@
+{
+  "_comment": "Copy this file to configs/exit_nodes.json and fill in your real Exit VPS / LAN servers. The 1-Hour Auto-Hop Rotator will jump across all healthy exit nodes automatically!",
+  "nodes": [
+    {
+      "node_id": "exit-singapore",
+      "role": "exit",
+      "region": "SG",
+      "host": "203.0.113.10",
+      "port": 8443,
+      "transport": "ws",
+      "public_key_b64": "REPLACE_WITH_SERVER_1_PUBLIC_KEY_B64"
+    },
+    {
+      "node_id": "exit-germany",
+      "role": "exit",
+      "region": "DE",
+      "host": "198.51.100.20",
+      "port": 8443,
+      "transport": "ws",
+      "public_key_b64": "REPLACE_WITH_SERVER_2_PUBLIC_KEY_B64"
+    },
+    {
+      "node_id": "exit-us-east",
+      "role": "exit",
+      "region": "US",
+      "host": "192.0.2.30",
+      "port": 8443,
+      "transport": "tcp",
+      "public_key_b64": "REPLACE_WITH_SERVER_3_PUBLIC_KEY_B64"
+    }
+  ]
+}
